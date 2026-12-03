@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="D.O.N HOBBY STORE – Shop mô hình SHFiguarts, Gundam, Anime Figure chính hãng tại TP.HCM. Hàng nhập khẩu, đổi trả 7 ngày.">
+  <meta name="theme-color" content="#111111">
+  <meta property="og:title" content="D.O.N HOBBY STORE - Mô hình Figure & Gundam">
+  <meta property="og:description" content="Chuyên SHFiguarts, Gundam, Anime Figure và phụ kiện chính hãng. Hàng nhập khẩu, kiểm tra kỹ trước khi giao.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <title>D.O.N HOBBY STORE - Mô hình Figure & Gundam</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v8.css"><link rel="stylesheet" href="css/submission.css"><link rel="stylesheet" href="css/v83.css"><link rel="stylesheet" href="css/v85.css"><link rel="stylesheet" href="css/v86.css"></head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="container hdr">
+    <a href="#home" class="logo" aria-label="D.O.N HOBBY STORE - Trang chủ"><img src="assets/logo.png" alt="D.O.N HOBBY STORE" width="64" height="64"><span class="brand-word">D.O.N <small>HOBBY STORE</small></span></a>
+    <form class="search" id="headerSearch" role="search">
+      <input list="searchSuggestions" type="search" id="searchInput" placeholder="Tìm mô hình, mã sản phẩm..." aria-label="Tìm kiếm sản phẩm">
+      <button type="submit" aria-label="Tìm kiếm">Tìm</button>
+    <datalist id="searchSuggestions"></datalist></form>
+    <nav class="nav" id="nav">
+      <a href="#home"     data-cat="">Trang chủ</a>
+      <a href="#products" data-cat="all">Tất cả</a>
+      <a href="#products" data-cat="shf">SHFiguarts</a>
+      <a href="#products" data-cat="gundam">Gundam</a>
+      <a href="#products" data-cat="anime">Anime Figure</a>
+      <a href="#products" data-cat="kit">Model Kit</a>
+      <a href="#products" data-cat="acc">Phụ kiện</a>
+      <a href="#contact"  data-cat="">Liên hệ</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện" title="Dark/Light mode">🌙</button>
+      <button class="icon-btn" id="wishBtn"  aria-label="Yêu thích" title="Danh sách yêu thích">❤️ <b id="wishCount">0</b></button>
+      <button class="btn-ghost" id="ordersBtn" title="Lịch sử đơn hàng">📦<span class="btn-label"> Đơn hàng</span></button>
+      <button class="btn-ghost" id="adminBtn" hidden>⚙️ Admin</button>
+      <button class="btn-ghost" id="userBtn">Đăng nhập</button>
+      <button class="cart-btn"  id="cartBtn" aria-label="Mở giỏ hàng">Giỏ hàng <b id="cartCount">0</b></button>
+      <button class="burger"    id="burger"  aria-label="Mở menu">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== MAIN ==================== -->
+<main id="home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-in">
+      <div class="hero-text">
+        <span class="eyebrow">FIGURES / KITS / COLLECTIBLES</span><h1>Đam mê mô hình.<br><em>Không giới hạn.</em></h1>
+        <p>D.O.N HOBBY STORE chuyên SHFiguarts, Gundam, Anime Figure và phụ kiện chính hãng. Hàng nhập khẩu, kiểm tra kỹ trước khi giao, đổi trả trong 7 ngày nếu lỗi.</p>
+        <div class="hero-badges">
+          <span>Mô hình & phụ kiện</span>
+          <span>Miễn phí ship từ 1 triệu</span>
+          <span>Đổi trả 7 ngày</span>
+        </div>
+        <a href="#products" class="btn-red" data-cat="all">KHÁM PHÁ NGAY</a>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- DANH MỤC -->
+  <div class="container quick-links"><button data-quick="new">Hàng mới về <span>→</span></button><button data-quick="sale">Ưu đãi <span>→</span></button><button data-quick="rating">Đánh giá cao <span>→</span></button></div>
+  <section class="section container" id="categories">
+    <h2>Danh mục sản phẩm</h2>
+    <div class="cat-grid" id="catGrid"></div>
+  </section>
+
+  <!-- SẢN PHẨM -->
+  <section class="section container" id="products">
+    <h2>Khám phá bộ sưu tập</h2>
+    <div class="filters">
+      <select id="catSelect"   aria-label="Danh mục"></select>
+      <select id="priceSelect" aria-label="Khoảng giá">
+        <option value="all">Mọi mức giá</option>
+        <option value="0-500000">Dưới 500.000đ</option>
+        <option value="500000-1000000">500.000đ – dưới 1 triệu</option>
+        <option value="1000000-2000000">1 triệu – dưới 2 triệu</option>
+        <option value="2000000-99999999">Từ 2 triệu trở lên</option>
+      </select>
+      <select id="sortSelect" aria-label="Sắp xếp">
+        <option value="default">Mặc định</option>
+        <option value="new">Mới nhất</option>
+        <option value="sale">Đang giảm giá</option>
+        <option value="rating">Đánh giá cao nhất</option>
+        <option value="asc">Giá thấp → cao</option>
+        <option value="desc">Giá cao → thấp</option>
+      </select>
+      <select id="brandSelect" aria-label="Thương hiệu"><option value="all">Mọi thương hiệu</option></select>
+      <select id="stockSelect" aria-label="Tình trạng">
+        <option value="all">Tất cả tình trạng</option>
+        <option value="in">Còn hàng</option>
+        <option value="out">Hết hàng</option>
+      </select>
+      <button class="btn-ghost dark" id="resetBtn">Xóa bộ lọc</button>
+    </div>
+    <p class="result-info" id="resultInfo"></p>
+    <div class="grid" id="productGrid"></div>
+    <div class="empty" id="emptyState" hidden>
+      <p>Không tìm thấy sản phẩm phù hợp.</p>
+      <button class="btn-red" id="emptyReset">Xem tất cả sản phẩm</button>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </section>
+
+<section class="section container" id="recentSection" hidden><h2>Sản phẩm vừa xem</h2><div id="recentGrid" class="recent-grid"></div></section>
+</main>
+<main class="container product-page" id="productPage" hidden>
+  <div id="productDetail"></div>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer" id="contact">
+  <div class="container foot-grid">
+    <div>
+      <a href="#home" class="logo" aria-label="D.O.N HOBBY STORE - Trang chủ"><img src="assets/logo.png" alt="D.O.N HOBBY STORE" width="64" height="64"><span class="brand-word">D.O.N <small>HOBBY STORE</small></span></a>
+      <p>Cửa hàng mô hình dành cho người sưu tầm và người mới bắt đầu. Tư vấn tận tình, đóng gói chắc chắn.</p>
+      <div class="footer-badges">
+        <span>Figures & Collectibles</span>
+        <span>📦 Ship toàn quốc</span>
+      </div>
+    </div>
+    <div>
+      <h3>Liên hệ</h3>
+      <p>📍 Khu vực: TP. Hồ Chí Minh, Việt Nam</p>
+      <p>✉️ Email: <a href="mailto:tlong25042005@gmail.com">tlong25042005@gmail.com</a></p>
+      <p>📞 Hotline: <a href="tel:0911263455">0911 263 455</a></p>
+      <p>🕐 T2–T7: 9:00 – 21:00</p>
+    </div>
+    <div>
+      <h3>Chính sách</h3>
+      <a href="#" data-policy="Chính sách mua hàng: kiểm tra hàng khi nhận, đổi trả trong 7 ngày nếu lỗi nhà sản xuất.">Chính sách mua hàng</a>
+      <a href="#" data-policy="Chính sách vận chuyển: miễn phí ship đơn từ 1.000.000đ, giao 2–4 ngày toàn quốc.">Chính sách vận chuyển</a>
+      <a href="#" data-policy="Đổi trả trong 7 ngày với hàng lỗi từ nhà sản xuất, còn nguyên seal và hộp.">Đổi trả & Bảo hành</a>
+    </div>
+    <div>
+      <h3>Mạng xã hội</h3>
+      <a href="https://www.facebook.com/aloalo22618" target="_blank" rel="noopener">📘 Facebook</a>
+    </div>
+  </div>
+  <p class="copy"><button id="demoAdmin" type="button" class="demo-admin">Đăng nhập quản trị</button> · © 2026 D.O.N HOBBY STORE.</p>
+</footer>
+
+<!-- ==================== COMPARE BAR (fixed bottom) ==================== -->
+<div class="compare-bar" id="compareBar" hidden>
+  <div class="compare-bar-items" id="compareItems"></div>
+  <div class="compare-bar-actions">
+    <span id="compareCount">0/3 sản phẩm</span>
+    <button class="btn-red"   id="doCompareBtn">So sánh ngay</button>
+    <button class="btn-ghost" id="clearCompareBtn">Xóa tất cả</button>
+  </div>
+</div>
+
+
+<!-- ==================== GIỎ HÀNG ==================== -->
+<div class="overlay right" id="cartOverlay" hidden>
+  <aside class="drawer" aria-label="Giỏ hàng">
+    <div class="drawer-head">
+      <h3>🛒 Giỏ hàng</h3>
+      <button class="close" data-close aria-label="Đóng">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="shipping-note" id="shippingNote"></div>
+      <div class="total">
+        <span>Tổng (<b id="cartQty">0</b> sản phẩm)</span>
+        <strong id="cartTotal">0đ</strong>
+      </div>
+      <button class="btn-red full" id="checkoutBtn">Thanh toán</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ==================== WISHLIST DRAWER ==================== -->
+<div class="overlay right" id="wishOverlay" hidden>
+  <aside class="drawer" aria-label="Yêu thích">
+    <div class="drawer-head">
+      <h3>❤️ Yêu thích</h3>
+      <button class="close" data-close aria-label="Đóng">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishItems"></div>
+  </aside>
+</div>
+
+<!-- ==================== LỊCH SỬ ĐƠN HÀNG ==================== -->
+<div class="overlay right" id="ordersOverlay" hidden>
+  <aside class="drawer" aria-label="Đơn hàng">
+    <div class="drawer-head">
+      <h3>📦 Đơn hàng của bạn</h3>
+      <button class="close" data-close aria-label="Đóng">&times;</button>
+    </div>
+    <div class="drawer-body" id="orderItems"></div>
+  </aside>
+</div>
+
+<!-- ==================== CHECKOUT MODAL (3 bước) ==================== -->
+<div class="overlay" id="checkoutModal" hidden>
+  <div class="modal checkout-modal">
+    <button class="close" data-close aria-label="Đóng">&times;</button>
+    <div class="step-indicator">
+      <span class="step-dot active" data-step="1">1</span>
+      <span class="step-line"></span>
+      <span class="step-dot"        data-step="2">2</span>
+      <span class="step-line"></span>
+      <span class="step-dot"        data-step="3">3</span>
+    </div>
+
+    <!-- Bước 1: Xem lại đơn hàng -->
+    <div class="checkout-step" id="step1">
+      <h3 class="step-title">📦 Xem lại đơn hàng</h3>
+      <div id="checkoutCartReview"></div>
+      <div class="voucher"><label for="voucherInput">Mã ưu đãi</label><div><input id="voucherInput" placeholder="Nhập mã ưu đãi" autocomplete="off"><button type="button" class="btn-ghost dark" id="voucherApply">Áp dụng</button></div><div id="voucherChoices" class="voucher-choices" aria-label="Mã ưu đãi hiện có"></div><p id="voucherMessage" aria-live="polite"></p></div><div class="order-summary-mini">
+        <div class="total-row"><span>Tạm tính</span><span id="reviewSubtotal">0đ</span></div><div class="total-row"><span>Vận chuyển</span><span id="reviewShip">0đ</span></div><div class="total-row"><span>Giảm giá</span><span id="reviewDiscount">0đ</span></div><div class="total-row big"><span>Tổng cộng</span><strong id="checkoutTotal">0đ</strong></div>
+      </div>
+      <button class="btn-red full" id="toStep2">Tiếp tục → Thông tin giao hàng</button>
+    </div>
+
+    <!-- Bước 2: Thông tin giao hàng -->
+    <div class="checkout-step" id="step2" hidden>
+      <h3 class="step-title">🏠 Thông tin giao hàng</h3>
+      <form id="shippingForm" novalidate>
+        <label>Họ và tên *<input type="text"  id="shName"     placeholder="Nguyễn Văn A"     autocomplete="name"></label>
+        <label>Số điện thoại *<input type="tel"   id="shPhone"    placeholder="0901 234 567"     autocomplete="tel"></label>
+        <label>Email<input type="email" id="shEmail"    placeholder="email@example.com"   autocomplete="email"></label>
+        <label>Địa chỉ *<input type="text"  id="shAddress"  placeholder="Số nhà, tên đường"  autocomplete="street-address"></label>
+        <label>Tỉnh/Thành phố *<select id="shCity" autocomplete="address-level1" required><option value="">— Chọn Tỉnh/Thành phố —</option><option>An Giang</option><option>Bắc Ninh</option><option>Cà Mau</option><option>Cao Bằng</option><option>Đắk Lắk</option><option>Điện Biên</option><option>Đồng Nai</option><option>Đồng Tháp</option><option>Gia Lai</option><option>Hà Tĩnh</option><option>Hưng Yên</option><option>Khánh Hòa</option><option>Lai Châu</option><option>Lạng Sơn</option><option>Lào Cai</option><option>Lâm Đồng</option><option>Nghệ An</option><option>Ninh Bình</option><option>Phú Thọ</option><option>Quảng Ngãi</option><option>Quảng Ninh</option><option>Quảng Trị</option><option>Sơn La</option><option>Tây Ninh</option><option>Thái Nguyên</option><option>Thanh Hóa</option><option>Tuyên Quang</option><option>Vĩnh Long</option><option>Hà Nội</option><option>Hải Phòng</option><option>Huế</option><option>Đà Nẵng</option><option>TP. Hồ Chí Minh</option><option>Cần Thơ</option></select></label>
+        <label>Phường/Xã/Đặc khu *<input type="text" id="shWard" placeholder="Nhập tên phường, xã hoặc đặc khu" autocomplete="address-level2" required></label>
+        <label>Quận/Huyện cũ (nếu cần)<input type="text" id="shDistrict" placeholder="Không bắt buộc"></label>
+        <label>Ghi chú<textarea id="shNote" rows="2" placeholder="Giao buổi chiều, gọi trước 30 phút..."></textarea></label>
+        <p class="error" id="shError" role="alert"></p>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="backToStep1">← Quay lại</button>
+          <button type="submit" class="btn-red">Tiếp tục → Thanh toán</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Màn hình đặt hàng thành công -->
+    <div class="checkout-step" id="orderSuccess" hidden></div>
+
+    <!-- Bước 3: Thanh toán -->
+    <div class="checkout-step" id="step3" hidden>
+      <h3 class="step-title">💳 Phương thức thanh toán</h3><p class="note">Đơn hàng chỉ được lưu trên thiết bị này; chưa gửi đến cửa hàng. Không chuyển tiền thật.</p>
+      <div class="payment-options">
+        <label class="payment-opt">
+          <input type="radio" name="payment" value="cod" checked>
+          <span><b>💵 Thanh toán khi nhận hàng (COD)</b><small>Kiểm tra hàng trước khi trả tiền</small></span>
+        </label>
+        <label class="payment-opt">
+          <input type="radio" name="payment" value="bank">
+          <span><b>🏦 Chuyển khoản ngân hàng</b><small>Mô phỏng – không chuyển tiền</small></span>
+        </label>
+        <label class="payment-opt">
+          <input type="radio" name="payment" value="momo">
+          <span><b>💜 Ví MoMo</b><small>Mô phỏng – không chuyển tiền</small></span>
+        </label>
+      </div>
+      <div class="order-summary">
+        <div class="total-row"><span>Tạm tính</span><span id="pay-subtotal">0đ</span></div>
+        <div class="total-row"><span>Phí ship</span><span id="pay-ship">Miễn phí</span></div>
+        <div class="total-row"><span>Giảm giá</span><span id="pay-discount">0đ</span></div><div class="total-row big"><span>Tổng thanh toán</span><strong id="pay-total">0đ</strong></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" id="backToStep2">← Quay lại</button>
+        <button class="btn-red"   id="placeOrderBtn">🎉 Đặt hàng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== COMPARE MODAL ==================== -->
+<div class="overlay" id="compareModal" hidden>
+  <div class="modal wide compare-modal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <button class="close" data-close aria-label="Đóng">&times;</button>
+    <h3 id="compareTitle">So sánh sản phẩm</h3><p class="compare-hint">Vuốt hoặc cuộn ngang để xem các sản phẩm còn lại.</p>
+    <div class="compare-table-wrap" tabindex="0" aria-label="Bảng so sánh, có thể cuộn ngang">
+      <table class="compare-table" id="compareTable"></table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL ĐĂNG NHẬP / ĐĂNG KÝ ==================== -->
+<div class="overlay" id="authModal" hidden>
+  <div class="modal">
+    <button class="close" data-close aria-label="Đóng">&times;</button>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Đăng nhập</button>
+      <button class="tab"        data-tab="register">Đăng ký</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label class="reg-only">Họ tên<input type="text"     id="fName"  autocomplete="name"></label>
+      <label>Email<input type="email"    id="fEmail" autocomplete="email"></label>
+      <label>Mật khẩu<input type="password" id="fPass"  autocomplete="current-password"></label>
+      <label class="reg-only">Xác nhận mật khẩu<input type="password" id="fPass2" autocomplete="new-password"></label>
+      <p class="error" id="authError" role="alert"></p>
+      <button type="submit" class="btn-red full" id="authSubmit">Đăng nhập</button>
+      <p class="note">Tài khoản được lưu trên trình duyệt này. Không sử dụng mật khẩu cá nhân.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== ADMIN PANEL ==================== -->
+<div class="overlay" id="adminModal" hidden>
+  <div class="modal admin-modal">
+    <button class="close" data-close aria-label="Đóng">&times;</button>
+    <h3>Quản trị cửa hàng</h3><div id="adminStats" class="admin-stats"></div>
+    <div class="tabs admin-tabs">
+      <button class="tab active" data-atab="list">📋 Danh sách</button>
+      <button class="tab"        data-atab="add">➕ Thêm mới</button>
+    </div>
+
+    <!-- Danh sách sản phẩm -->
+    <div id="adminList"></div>
+
+    <!-- Form thêm / sửa -->
+    <div id="adminAdd" hidden>
+      <form id="adminForm" novalidate>
+        <div class="admin-form-grid">
+          <label>Tên sản phẩm *<input type="text"   id="af-name"></label>
+          <label>Mã sản phẩm *<input type="text"   id="af-code"></label>
+          <label>Danh mục *
+            <select id="af-cat">
+              <option value="shf">SHFiguarts</option>
+              <option value="gundam">Gundam</option>
+              <option value="anime">Anime Figure</option>
+              <option value="kit">Model Kit</option>
+              <option value="acc">Accessories</option>
+            </select>
+          </label>
+          <label>Thương hiệu<input type="text"   id="af-brand"></label>
+          <label>Giá bán (đ) *<input type="number" id="af-price" min="0"></label>
+          <label>Giá gốc (đ)<input type="number" id="af-old"   min="0"></label>
+          <label>Tồn kho *<input type="number" id="af-stock" min="0" value="0"></label>
+          <label>Màu hue (0–360)<input type="number" id="af-hue"   min="0" max="360" value="0"></label>
+          <label class="full">Mô tả<textarea id="af-desc" rows="3"></textarea></label>
+          <label class="full">Ảnh sản phẩm (mỗi dòng 1 đường dẫn, vd: assets/images/SHF-001/1.jpg)<textarea id="af-images" rows="3" placeholder="assets/images/SHF-001/1.jpg"></textarea></label>
+          <label class="cb-label"><input type="checkbox" id="af-new"> Sản phẩm mới (badge NEW)</label>
+        </div>
+        <p class="error" id="af-error"></p>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost" id="adminCancel">Hủy</button>
+          <button type="submit" class="btn-red"   id="af-submit">Thêm sản phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TOASTS ==================== -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/products.js"></script>
+<script src="js/images.js"></script><script src="js/submission.js"></script><script src="js/photo-fallback.js"></script><script src="js/v8-core.js"></script>
+<script src="js/main.js"></script>
+<script src="js/v8-store.js"></script></body>
+</html>

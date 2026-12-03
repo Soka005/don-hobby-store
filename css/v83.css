@@ -1,0 +1,35 @@
+/* V8.3 — layout, checkout contrast and compact carousel */
+#compareModal .modal.wide.compare-modal{display:block;grid-template-columns:none;width:min(1080px,100%);max-height:92dvh;padding:24px;overflow-y:auto;min-width:0}
+#compareTitle{margin:0 36px 18px 0;font-size:clamp(19px,2.3vw,25px)}
+.compare-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+.compare-table{width:100%;min-width:520px;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.compare-table thead th,.compare-table tbody th,.compare-table tbody td{overflow-wrap:anywhere;white-space:normal;min-width:0;padding:12px 10px}
+.compare-table thead th:first-child,.compare-table tbody th{width:140px;position:sticky;left:0;z-index:1;background:#f2f2f2;color:#333}
+.compare-table thead th img{width:clamp(64px,10vw,100px);height:clamp(64px,10vw,100px);object-fit:contain;background:#f5f5f5}
+.compare-table .btn-add{white-space:normal;min-height:42px}
+.checkout-modal .order-summary-mini,.checkout-modal .order-summary{background:#f4f4f5;color:#18181b;border:1px solid #ddd;border-radius:10px}
+.checkout-modal .total-row{gap:12px;align-items:center;color:inherit}.checkout-modal .total-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.checkout-modal .total-row.big strong{color:#bd0808;font-size:clamp(18px,4vw,25px)}
+.checkout-modal .voucher-choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.voucher-choices button{padding:5px 10px;border:1px solid #999;border-radius:999px;background:transparent;color:inherit;cursor:pointer;font-size:12px}.voucher-choices button:hover{border-color:#e10600;color:#e10600}
+.checkout-modal .voucher-ok{color:#167336}.checkout-modal .voucher-error{color:#b91c1c}.checkout-modal .voucher p{min-height:18px}
+.checkout-modal .checkout-item-info{min-width:0;overflow-wrap:anywhere}.checkout-item>strong{white-space:nowrap}
+[data-theme=dark] .modal,[data-theme=dark] .drawer{color:#f1f1f1;--gray:#b8b8b8;--line:#474747;--soft:#272727;--green:#65d68a;--red:#ff5353;--red-dark:#d21717}
+[data-theme=dark] .modal input:not([type=radio]):not([type=checkbox]),[data-theme=dark] .modal select,[data-theme=dark] .modal textarea{background:#272727;color:#f4f4f4;border-color:#606060;color-scheme:dark}
+[data-theme=dark] .modal input::placeholder,[data-theme=dark] .modal textarea::placeholder{color:#aaa}
+[data-theme=dark] .modal .btn-ghost,[data-theme=dark] .modal .btn-view{color:#f0f0f0;border-color:#777}
+[data-theme=dark] .modal .btn-red{background:#c90d12;color:white}
+[data-theme=dark] .modal .btn-red:hover{background:#a80a10}
+[data-theme=dark] .modal .btn-red:disabled{background:#555;color:#ddd}
+[data-theme=dark] .checkout-modal .order-summary-mini,[data-theme=dark] .checkout-modal .order-summary{background:#292929;color:#f4f4f4;border-color:#484848}
+[data-theme=dark] .checkout-modal .total-row.big strong{color:#ff7171}
+[data-theme=dark] .checkout-modal .voucher-ok{color:#81e3a3}[data-theme=dark] .checkout-modal .voucher-error{color:#ff9696}
+[data-theme=dark] .compare-table thead th:first-child,[data-theme=dark] .compare-table tbody th{background:#303030;color:#eee}
+[data-theme=dark] .compare-table td{color:#f1f1f1;background:#1c1c1c}
+[data-theme=dark] .v8-flash{background:#191919;color:#eee}[data-theme=dark] .v8-tiles button{border-color:#444}
+[data-theme=dark] .v8-dialog,[data-theme=dark] .v8-lightbox{background:#202020;color:#f0f0f0}[data-theme=dark] .v8-dialog input{background:#303030;color:white;border-color:#666}
+.hero{position:relative;isolation:isolate}.hero .slider-outgoing{position:absolute;pointer-events:none;z-index:0}.hero-in{position:relative;z-index:0}.hero .slider-minimal{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 15px;min-height:34px}.hero .slider-minimal[hidden]{display:none}.slider-dots{display:flex;align-items:center;gap:4px}.hero .slider-minimal button{border:0;background:transparent;padding:0;min-width:0;min-height:0;box-shadow:none;cursor:pointer}.hero .slider-minimal .slider-dot{width:26px;height:26px;display:grid;place-items:center}.slider-dot::after{content:"";width:7px;height:7px;border-radius:999px;background:#aaa;transition:width .25s,background .25s}.slider-dot.active::after{width:22px;background:#ff3d3d}.hero .slider-minimal .slider-pause{width:26px;height:26px;font-size:12px;color:#bbb;opacity:.65}.hero .slider-minimal .slider-pause:hover,.hero .slider-minimal .slider-pause:focus-visible{opacity:1;color:#fff}
+@media(max-width:600px){#compareModal .modal.wide.compare-modal{padding:18px 12px;max-height:92dvh}.compare-table{min-width:490px}.compare-table thead th:first-child,.compare-table tbody th{width:112px}.compare-table tbody th,.compare-table tbody td{font-size:12px;padding:9px 7px}.checkout-modal{padding:20px 14px}.checkout-modal .step-title{font-size:21px}.checkout-item{gap:8px}.checkout-item strong{font-size:12px}.checkout-modal .btn-row{flex-wrap:wrap}.checkout-modal .btn-row button{min-width:120px}.voucher-choices button{min-height:32px}.hero .slider-minimal{padding-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.slider-dot::after{transition:none}}
+
+.compare-hint{display:none;color:var(--gray);font-size:12px;margin:0 0 8px}@media(max-width:600px){.compare-hint{display:block}#compareTitle{margin-bottom:8px}}
+[data-theme=dark] .card .price,[data-theme=dark] .card .price strong{color:#ff5858}[data-theme=dark] .card .stock.in{color:#65d68a}

@@ -1,0 +1,11 @@
+HƯỚNG DẪN THÊM ẢNH SẢN PHẨM
+===========================
+1. Mỗi sản phẩm có 1 thư mục trùng với MÃ sản phẩm (vd: SHF-001, GUN-003).
+2. Bỏ ảnh vào đúng thư mục, đặt tên 1.jpg, 2.jpg, 3.jpg ...
+   - Ảnh số nhỏ nhất là ảnh đại diện (hiện ở danh sách sản phẩm).
+   - Định dạng: jpg, png, webp, avif. Nên dùng ảnh vuông ~800x800px, dưới 200KB/ảnh.
+3. Chạy lệnh:  python3 tools/build-images.py
+   (hoặc tự sửa tay file js/images.js)
+4. Mở lại website. Sản phẩm nào chưa có ảnh sẽ tự dùng ảnh minh họa.
+
+Sản phẩm thêm bằng trang Admin: dán đường dẫn ảnh vào ô "Ảnh sản phẩm" (mỗi dòng 1 ảnh).

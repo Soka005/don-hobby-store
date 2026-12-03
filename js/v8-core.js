@@ -1,0 +1,21 @@
+'use strict';
+const DON8=(()=>{
+ const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ const cache=new Map(); let db;
+ const open=()=>db?Promise.resolve(db):new Promise((ok,no)=>{const r=indexedDB.open('don8-media',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>ok(db=r.result);r.onerror=()=>no(r.error)});
+ async function put(key,data){const d=await open();await new Promise((ok,no)=>{const t=d.transaction('images','readwrite');t.objectStore('images').put(data,key);t.oncomplete=ok;t.onerror=()=>no(t.error);t.onabort=()=>no(t.error)});cache.set(key,data);return 'idb:'+key}
+ async function hydrate(){const d=await open();await new Promise((ok,no)=>{const r=d.transaction('images').objectStore('images').openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return ok();cache.set(c.key,c.value);c.continue()};r.onerror=()=>no(r.error)});}
+ const resolve=u=>typeof u==='string'&&u.startsWith('idb:')?cache.get(u.slice(4))||'':u;
+ const safe=u=>typeof u==='string'&&(/^(https?:\/\/|assets\/)/i.test(u)||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)||/^idb:[\w-]+$/.test(u));
+ async function saveImages(arr){return Promise.all(arr.map(u=>u.startsWith('data:image/')?put(crypto.randomUUID(),u):u))}
+ async function migrate(){await hydrate();for(const k of ['hw_admin_add','hw_admin_edit']){const v=get(k,k.endsWith('add')?[]:{});let changed=false;for(const p of Object.values(v)){if(p.images?.some(u=>u.startsWith('data:image/'))){p.images=await saveImages(p.images);changed=true}}if(changed)set(k,v)}}
+ const vouchers=()=>get('don8_vouchers',[{code:'DON10',percent:10,cap:100000,enabled:true}]);
+ const discount=(code,sub)=>{const v=vouchers().find(v=>v.enabled&&String(v.code).trim().toUpperCase()===String(code).trim().toUpperCase());return v?Math.min(sub,v.cap||Infinity,Math.round(sub*v.percent/100)):0};
+ const sale=p=>p.flashPrice>0&&p.flashPrice<p.price&&Date.parse(p.flashEnd)>Date.now()&&(!p.flashStart||Date.parse(p.flashStart)<=Date.now());
+ const completed=()=>get('hw_orders',[]).filter(o=>o.status==='completed');
+ const member=email=>{const sum=completed().filter(o=>email&&String(o.customerEmail||o.shipping?.email||'').toLowerCase()===email.toLowerCase()).reduce((a,o)=>a+Math.max(0,Number(o.subtotal??o.total)-Number(o.discount||0)),0);const tier=sum>=20000000?'Diamond':sum>=10000000?'Gold':sum>=3000000?'Silver':'Bronze';const rate={Diamond:5,Gold:3,Silver:2,Bronze:1}[tier];return {sum,tier,points:Math.floor(sum*rate/100/1000),rate}};
+ async function backup(){await hydrate();const storage={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(hw_|don_|don8_)/.test(k)&&k!=='hw_user')storage[k]=get(k,null)}return {version:8,storage,images:Object.fromEntries(cache)}}
+ async function restore(b){if(b?.version!==8||!b.storage||!b.images||Array.isArray(b.storage)||Array.isArray(b.images))throw Error('File sao lưu không hợp lệ');for(const [k,v] of Object.entries(b.storage)){if(!/^(hw_|don_|don8_)/.test(k)||k==='hw_user')throw Error('Khóa dữ liệu không hợp lệ');if(['hw_orders','hw_admin_add','hw_admin_del','don8_vouchers','don8_banners','don8_receipts','don8_preorders','don8_customers','don8_categories','don8_brands','hw_cart','hw_wish','hw_compare','don_recent'].includes(k)&&!Array.isArray(v))throw Error('Dữ liệu không hợp lệ: '+k)}for(const [k,v] of Object.entries(b.images)){if(!/^[\w-]+$/.test(k)||!safe(v)||!v.startsWith('data:image/'))throw Error('Ảnh không hợp lệ')}for(const [k,v] of Object.entries(b.images))await put(k,v);const old={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(hw_|don_|don8_)/.test(k)&&k!=='hw_user')old[k]=localStorage.getItem(k)}try{Object.keys(old).forEach(k=>localStorage.removeItem(k));for(const [k,v] of Object.entries(b.storage))set(k,v)}catch(e){Object.keys(b.storage).forEach(k=>localStorage.removeItem(k));for(const [k,v] of Object.entries(old))localStorage.setItem(k,v);throw e}}
+ function categories(){const custom=get('don8_categories',null);if(custom?.length)CATEGORIES.splice(0,CATEGORIES.length,...custom)}
+ return {get,set,resolve,safe,saveImages,hydrate,migrate,vouchers,discount,sale,member,backup,restore,categories};
+})();
